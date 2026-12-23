@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "3-lead ECG classification for edge devices"
+type: software
+authors:
+  - family-names: Atartis
+    given-names: Markos
+repository-code: "https://github.com/Markos-Atartis/ThesisAIECGClassifier"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Recovering Diagnostic Information from Simplified Hardware: A Low-Cost, Real-Time 3-Lead ECG AI Classification System on an Embedded Edge Device"
+  authors:
+    - family-names: Atartis
+      given-names: Markos
+    - family-names: Atartis
+      given-names: Loukas
+    - family-names: Chan
+      given-names: Kit Yan
+  journal: Sensors
+  year: 2026
+  status: submitted
+  notes: "Manuscript sensors-4830225, under review"

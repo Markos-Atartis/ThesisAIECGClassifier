@@ -7,9 +7,9 @@ filter faster.
 
 > **Research prototype. Not a medical device and not for diagnostic use.**
 
-This repository contains no measurements from a Jetson. All timings below come from a PC, and the
-native TensorRT backend (`trt`) has not been verified on a device. `benchmark.py` measures the
-device you run it on.
+All timings below come from a PC. The [paper](../README.md) reports latency and power on a Jetson Orin
+Nano Super. The native TensorRT backend (`trt`) in this folder has not been rerun on a device in its
+current form. `benchmark.py` measures the device you run it on.
 
 ## Quick start
 

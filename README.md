@@ -6,7 +6,11 @@ The deployed model has 622,214 parameters and is a 0.92 MB INT8 ONNX file.
 
 This repository contains the code and results for training it on
 [PTB-XL](https://physionet.org/content/ptb-xl/1.0.1/), testing the main design choices, and running it
-on an NVIDIA Jetson.
+on an NVIDIA Jetson. It accompanies the paper:
+
+> M. Atartis, L. Atartis and K. Y. Chan, "Recovering Diagnostic Information from Simplified Hardware: A
+> Low-Cost, Real-Time 3-Lead ECG AI Classification System on an Embedded Edge Device", submitted to
+> *Sensors* (manuscript sensors-4830225, under review), 2026.
 
 > **Research prototype. Not a medical device and not for diagnostic use.**
 
@@ -38,9 +42,9 @@ the same five classes.
 | Question | Finding |
 |---|---|
 | Does 100 Hz sampling cost accuracy compared with 500 Hz? | No significant difference (macro-F1 +0.003, 95% CI −0.005 to +0.011), with 24% less computation. |
-| Should each record be normalised by itself? | No. It cost 0.015 macro-F1, and 0.057 F1 on hypertrophy, which is diagnosed from amplitude (one model each, 500 Hz). |
+| Should each record be normalised by itself? | No. It cost 0.015 macro-F1, and 0.057 F1 on hypertrophy, which is diagnosed from amplitude (one model each, 500 Hz). Comparing the five-model ensemble with a single per-record model instead gives 0.023 and 0.070. |
 | Is the chosen network more accurate than a plain CNN or a CNN-LSTM? | **No.** At 500 Hz the CNN reached a significantly higher macro-AUROC (0.919 against 0.912). The chosen design needs 4.7 to 5.9 times less computation, but it missed the criteria set in advance for preferring it. See the [full comparison](arch_compare/REPORT.md). |
-| Does a 12-lead teacher network improve the 3-lead model? | No significant change (macro-F1 −0.003 ± 0.004 over three seeds). |
+| Does a 12-lead teacher network improve the 3-lead model? | No significant change with the setting chosen on the validation fold (macro-F1 −0.003 ± 0.004 over three seeds). Another setting gained 0.002, but was picked after seeing the test scores. |
 | Does self-supervised pre-training help? | No measurable gain in one run each (macro-F1 0.719 with, 0.717 without; macro-AUROC 0.910 for both). |
 | Which recording faults hurt most? | Inverted electrodes, noisy leads and 60 Hz mains sampled without an anti-alias filter: each costs 0.2 to 0.5 macro-F1. See the [fault table](jetson/README.md#acquisition-faults). |
 
@@ -128,16 +132,22 @@ neither PyTorch nor PTB-XL.
 * The model was trained and tested on one dataset, not on recordings from other hospitals or devices.
 * Three leads leave most of the chest leads unobserved.
 * Hypertrophy is clearly the weakest class.
-* The repository contains no measurements from a Jetson. The timings in it come from a desktop PC.
+* The timings in this repository come from a desktop PC. The paper reports latency and power on a Jetson
+  Orin Nano Super; its measurement logs and the Arduino replay code are not included here.
 
-## References
+## Licence
 
-If you use this code, please cite this repository and the works it builds on:
+The code and the trained models are released under the [MIT licence](LICENSE). The labels and record
+numbers in `results/` and `arch_compare/` come from PTB-XL (CC BY 4.0).
+
+## Citation
+
+If you use this code, please cite the paper named at the top; [`CITATION.cff`](CITATION.cff) has the
+details. It builds on these works:
 
 1. P. Wagner et al., "PTB-XL, a large publicly available electrocardiography dataset", *Scientific Data*
-   7, 154 (2020). [doi:10.1038/s41597-020-0495-6](https://doi.org/10.1038/s41597-020-0495-6). The dataset
-   is available under CC BY 4.0. The labels and record numbers in `results/` and `arch_compare/` are
-   derived from it.
+   7, 154 (2020). [doi:10.1038/s41597-020-0495-6](https://doi.org/10.1038/s41597-020-0495-6). Dataset,
+   version 1.0.1: [doi:10.13026/x4td-x982](https://doi.org/10.13026/x4td-x982).
 2. K. H. Le et al., "LightX3ECG: A lightweight and explainable deep learning system for 3-lead
    electrocardiogram classification", *Biomedical Signal Processing and Control* 85, 104963 (2023).
    [doi:10.1016/j.bspc.2023.104963](https://doi.org/10.1016/j.bspc.2023.104963)
