@@ -1,0 +1,37 @@
+{
+  "arch": "resnet",
+  "trial": 70,
+  "val_f1": 0.7255059105709296,
+  "params": {
+    "lr": 0.0037452126288896846,
+    "weight_decay": 0.0019142864680402872,
+    "batch_size": 32,
+    "optimizer": "adamw",
+    "warmup_epochs": 3,
+    "grad_clip": 0.7000336588309779,
+    "loss": "bce_pw",
+    "pos_weight_power": 1.0,
+    "label_smoothing": 0.0,
+    "mixup_alpha": 0.0,
+    "ema_decay": 0.995,
+    "classifier_dropout": 0.31120563777817417,
+    "block_dropout": 0.06447242799664059,
+    "p_shift": 0.34191044200808196,
+    "p_scale": 0.050424574791350804,
+    "p_noise": 0.5235857307295803,
+    "p_time_mask": 0.10924082781462606,
+    "p_lead_drop": 0.16552708846273384,
+    "kernel_size": 21,
+    "stem_kernel": 15,
+    "stem_stride": 2,
+    "stem_pool": 1,
+    "width": 1.5
+  },
+  "user_attrs": {
+    "best_epoch": 18,
+    "macs": 523941504,
+    "minutes": 31.937102071444194,
+    "params": 1411046,
+    "val_auroc_at_best": 0.9093551821250525
+  }
+}

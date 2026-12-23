@@ -1,0 +1,17 @@
+# Versions behind the published results, on Python 3.12.
+numpy==2.4.4
+pandas==3.0.2
+scipy==1.17.1
+scikit-learn==1.8.0
+wfdb==4.3.1
+matplotlib==3.10.9
+tqdm==4.67.3
+optuna==4.8.0
+torch==2.4.1
+onnx==1.21.0
+onnxruntime==1.29.0
+onnxconverter-common==1.16.0
+ipykernel==7.2.0
+
+# Optional, for AMD and Intel GPUs on Windows:
+# torch-directml==0.2.5.dev240914

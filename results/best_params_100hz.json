@@ -1,0 +1,11 @@
+{
+  "kernel_size": 7,
+  "stem_stride": 1,
+  "stem_pool": 1,
+  "lr": 0.0029835116413579675,
+  "batch_size": 64,
+  "block_dropout": 0.23908780720899953,
+  "classifier_dropout": 0.473047797820019,
+  "ema_decay": 0.995,
+  "aug_scale": 1.413572460844559
+}

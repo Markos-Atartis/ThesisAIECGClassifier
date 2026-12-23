@@ -1,0 +1,33 @@
+# dataset and signal caches
+/data/
+/cache/
+
+# checkpoints, arrays and exported networks (the deployed ones are kept)
+*.pt
+*.pth
+*.npy
+*.plan
+*.onnx
+!/jetson/model/*.onnx
+
+# PTB-XL recordings written by jetson/make_demo_data.py
+/jetson/demo_data/*.csv
+
+# written by new runs
+/results/sweep_*.db
+/arch_compare/figs_print/
+/jetson/bench_*.json
+*.log
+*log.txt
+*_stdout.txt
+*_stderr.txt
+pids.txt
+
+# Python, notebooks, editors
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store

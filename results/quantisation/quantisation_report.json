@@ -1,0 +1,97 @@
+{
+  "test_records": 2163,
+  "calibration_records": 500,
+  "thresholds": {
+    "NORM": 0.49000000953674316,
+    "MI": 0.36500000953674316,
+    "STTC": 0.45500001311302185,
+    "CD": 0.6299999952316284,
+    "HYP": 0.4950000047683716
+  },
+  "versions": {
+    "onnx": "1.21.0",
+    "onnxruntime": "1.29.0"
+  },
+  "variants": {
+    "fp32": {
+      "file": "jetson/model/lightx3ecg_fp32.onnx",
+      "size_bytes": 2547240,
+      "f1_macro": 0.7144027410938318,
+      "auroc_macro": 0.9098443028727778,
+      "ap_macro": 0.7837275300180776,
+      "per_class_f1": {
+        "NORM": 0.8474894415767246,
+        "MI": 0.7044334975369458,
+        "STTC": 0.7277726856095326,
+        "CD": 0.750816104461371,
+        "HYP": 0.541501976284585
+      },
+      "decisions_changed_vs_fp32": 0,
+      "calibrated_path": {
+        "f1_macro": 0.7153668008583411,
+        "brier_uncalibrated": 0.0955534227879402,
+        "brier_calibrated": 0.09041572987035679
+      }
+    },
+    "fp16": {
+      "file": "results/quantisation/lightx3ecg_fp16.onnx",
+      "size_bytes": 1312367,
+      "f1_macro": 0.7141891308467768,
+      "auroc_macro": 0.909847051455456,
+      "ap_macro": 0.7836815326944563,
+      "per_class_f1": {
+        "NORM": 0.8474894415767246,
+        "MI": 0.7044334975369458,
+        "STTC": 0.7277726856095326,
+        "CD": 0.750816104461371,
+        "HYP": 0.5404339250493096
+      },
+      "decisions_changed_vs_fp32": 1,
+      "calibrated_path": {
+        "f1_macro": 0.7151352757984782,
+        "brier_uncalibrated": 0.09555716314225503,
+        "brier_calibrated": 0.09041662779874542
+      }
+    },
+    "int8": {
+      "file": "results/quantisation/lightx3ecg_int8.onnx",
+      "size_bytes": 923227,
+      "f1_macro": 0.71293512657135,
+      "auroc_macro": 0.9098467928350598,
+      "ap_macro": 0.7799460491949712,
+      "per_class_f1": {
+        "NORM": 0.8503050211168466,
+        "MI": 0.7018425460636516,
+        "STTC": 0.7276084949215144,
+        "CD": 0.7545551982851019,
+        "HYP": 0.5303643724696356
+      },
+      "decisions_changed_vs_fp32": 120,
+      "calibrated_path": {
+        "f1_macro": 0.7129658358758177,
+        "brier_uncalibrated": 0.09507993020611608,
+        "brier_calibrated": 0.09040257280692565
+      }
+    },
+    "int8_shipped": {
+      "file": "jetson/model/lightx3ecg_int8.onnx",
+      "size_bytes": 923227,
+      "f1_macro": 0.71293512657135,
+      "auroc_macro": 0.9098467928350598,
+      "ap_macro": 0.7799460491949712,
+      "per_class_f1": {
+        "NORM": 0.8503050211168466,
+        "MI": 0.7018425460636516,
+        "STTC": 0.7276084949215144,
+        "CD": 0.7545551982851019,
+        "HYP": 0.5303643724696356
+      },
+      "decisions_changed_vs_fp32": 120,
+      "calibrated_path": {
+        "f1_macro": 0.7129658358758177,
+        "brier_uncalibrated": 0.09507993020611608,
+        "brier_calibrated": 0.09040257280692565
+      }
+    }
+  }
+}

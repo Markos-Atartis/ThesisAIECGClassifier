@@ -1,0 +1,29 @@
+{
+ "trial": 0,
+ "val_f1": 0.7217888632727141,
+ "params": {
+  "lr": 0.001628864,
+  "weight_decay": 0.0013211357,
+  "batch_size": 32,
+  "optimizer": "adamw",
+  "warmup_epochs": 3,
+  "grad_clip": 1.0,
+  "loss": "bce_pw",
+  "pos_weight_power": 0.5,
+  "label_smoothing": 0.0,
+  "mixup_alpha": 0.0,
+  "ema_decay": 0.995,
+  "classifier_dropout": 0.435635,
+  "block_dropout": 0.058487,
+  "p_shift": 0.7154,
+  "p_scale": 0.1,
+  "p_noise": 0.4295,
+  "p_time_mask": 0.4295,
+  "p_lead_drop": 0.1436,
+  "kernel_size": 15,
+  "stem_kernel": 15,
+  "stem_stride": 2,
+  "stem_pool": 2,
+  "width": 1.0
+ }
+}

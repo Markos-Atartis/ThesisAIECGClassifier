@@ -1,0 +1,37 @@
+{
+  "note": "Three PTB-XL v1.0.1 records from the held-out test fold. The recordings are not in the repository: jetson/make_demo_data.py writes them here from a local copy of PTB-XL.",
+  "source": "https://physionet.org/content/ptb-xl/1.0.1/",
+  "license": "CC BY 4.0",
+  "sampling_rate_hz": 100.0,
+  "units": "mV",
+  "leads": ["I", "II", "V1"],
+  "records": [
+    {
+      "file": "demo_01_normal.csv",
+      "ptbxl_ecg_id": 208,
+      "ptbxl_file": "records100/00000/00208_lr",
+      "scp_codes": ["NORM", "SR"],
+      "expected_superclass": "NORM",
+      "expected_verdict": "NORMAL",
+      "description": "Clean normal sinus rhythm"
+    },
+    {
+      "file": "demo_02_normal.csv",
+      "ptbxl_ecg_id": 1311,
+      "ptbxl_file": "records100/01000/01311_lr",
+      "scp_codes": ["NORM", "SR"],
+      "expected_superclass": "NORM",
+      "expected_verdict": "NORMAL",
+      "description": "Normal sinus rhythm that PTB-XL annotates with static noise and baseline drift"
+    },
+    {
+      "file": "demo_03_arrhythmia.csv",
+      "ptbxl_ecg_id": 20966,
+      "ptbxl_file": "records100/20000/20966_lr",
+      "scp_codes": ["CLBBB", "AFIB"],
+      "expected_superclass": "CD",
+      "expected_verdict": "ABNORMAL",
+      "description": "Complete left bundle branch block with atrial fibrillation"
+    }
+  ]
+}

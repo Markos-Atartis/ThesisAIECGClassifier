@@ -1,0 +1,26 @@
+# Runtime dependencies on the Jetson. Training needs ../requirements.txt instead.
+#
+# On JetPack, tensorrt / pycuda / cuda already ship with the OS image — do NOT pip
+# install them, and do not create a venv without --system-site-packages or you will
+# hide them. See jetson_setup.sh.
+
+# --- required -------------------------------------------------------------
+numpy>=1.21
+
+# One inference backend is required. Pick ONE of:
+#
+#   onnxruntime            CPU only. Works everywhere, including aarch64.
+#   onnxruntime-gpu        CUDA + TensorRT execution providers. On Jetson this must
+#                          be a wheel built for your JetPack version — the
+#                          PyPI onnxruntime-gpu wheel is x86_64 only.
+#                          https://elinux.org/Jetson_Zoo#ONNX_Runtime
+onnxruntime>=1.15
+
+# --- strongly recommended -------------------------------------------------
+# Used for the zero-phase band-pass. A bit-identical pure-numpy fallback ships in
+# ecg_edge/preprocess.py, so the runtime works without scipy — just slower.
+scipy>=1.9
+
+# --- optional -------------------------------------------------------------
+# Only needed for SerialSource, i.e. live acquisition over a serial port.
+# pyserial>=3.5

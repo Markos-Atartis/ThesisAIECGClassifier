@@ -1,0 +1,40 @@
+{
+  "arch": "cnnlstm",
+  "trial": 59,
+  "val_f1": 0.7407071648543873,
+  "params": {
+    "lr": 0.00020652059036397634,
+    "weight_decay": 6.167299685003918e-06,
+    "batch_size": 64,
+    "optimizer": "adam",
+    "warmup_epochs": 1,
+    "grad_clip": 4.221902550025384,
+    "loss": "focal1",
+    "pos_weight_power": 1.0,
+    "label_smoothing": 0.05,
+    "mixup_alpha": 0.0,
+    "ema_decay": 0.0,
+    "classifier_dropout": 0.5429065612349546,
+    "block_dropout": 0.10730956879681079,
+    "p_shift": 0.5276789876350274,
+    "p_scale": 0.054534788290836786,
+    "p_noise": 0.2565956175716857,
+    "p_time_mask": 0.22205937298214484,
+    "p_lead_drop": 0.29451825617113886,
+    "base_width": 64,
+    "max_width": 128,
+    "kernel_size": 9,
+    "stem_kernel": 15,
+    "lstm_hidden": 32,
+    "lstm_layers": 1,
+    "stem_stride": 1,
+    "n_conv": 5
+  },
+  "user_attrs": {
+    "best_epoch": 16,
+    "macs": 711916672,
+    "minutes": 22.22735305627187,
+    "params": 599237,
+    "val_auroc_at_best": 0.9170408741073908
+  }
+}
